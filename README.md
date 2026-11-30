@@ -16,11 +16,15 @@ sf project deploy start --dry-run --source-dir force-app \
   --target-org <scratch-org-alias> --test-level RunLocalTests --wait 10 --json
 ```
 
-The maintainer publishes a commit status for that proposed merge. Success
-means the deployment returned `checkOnly: true` and its Apex test passed.
-A failed Apex test produces a failing status. Only the result and a short
-description appear in GitHub. Salesforce access and detailed validation
-output stay in the private session.
+The maintainer verifies the PR head and base again after validation, then
+publishes `salesforce/check-only` on the tested merge commit and its PR
+head. Strict branch protection requires the branch to be up to date.
+Success means Salesforce returned `checkOnly: true` and the Apex test
+passed. Only the status and a short description appear in GitHub.
+Salesforce access and detailed validation output stay in the private
+session.
+
+[GitHub commit status API](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status)
 
 To reproduce the failure, change the greeting without updating the test.
 After updating the expected greeting, validate the new proposed merge.
